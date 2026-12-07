@@ -20,8 +20,8 @@ h2{font-size:18px;margin:0 0 8px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:16px}
 .sec{margin-top:28px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
 label.f{font-weight:600;display:block;margin-bottom:6px}
-input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
-input[type=text]:focus{outline:2px solid var(--accent);outline-offset:1px}
+input[type=text],input[type=email]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+input[type=text]:focus,input[type=email]:focus{outline:2px solid var(--accent);outline-offset:1px}
 .tablewrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:380px;font-size:14px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
@@ -93,6 +93,7 @@ ul.how{margin:8px 0 0;padding-left:20px;color:var(--muted)}
       <li>Type your full name and choose your course.</li>
       <li>Answer every question. You cannot submit until all are answered.</li>
       <li>Press submit to see your score, grade, and feedback on each answer.</li>
+      <li>When you finish, press the email button to send your result to Teacher Eloisa.</li>
       <li>Want a better score? You can retake the assessment as many times as you like.</li>
     </ul>
   </div>
@@ -100,6 +101,8 @@ ul.how{margin:8px 0 0;padding-left:20px;color:var(--muted)}
   <div class="card">
     <label class="f" for="sname">Student name</label>
     <input type="text" id="sname" autocomplete="name" placeholder="Type your full name">
+    <label class="f" for="pemail" style="margin-top:14px">Parent's email</label>
+    <input type="email" id="pemail" autocomplete="off" placeholder="parent@example.com">
     <div class="msg" id="hmsg"></div>
     <h2 style="margin-top:6px">Choose your course</h2>
     <div class="courses" id="courses"></div>
@@ -147,6 +150,7 @@ const optblk=t=>'<span class="b b-'+t[0]+'" style="display:inline-block;padding:
 const blk=src=>'<div class="blks">'+src.split('\n').map(l=>{const lead=l.match(/^ */)[0].length;const t=l.slice(lead);return '<div class="b b-'+t[0]+'" style="margin-left:'+(lead/2*22)+'px">'+inl(t.slice(2))+'</div>';}).join('')+'</div>';
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const $=id=>document.getElementById(id);
+const TEACHER='eloisa.melchor@icodejr.com';
 const PYQ=[
 {s:0,q:"Which line correctly creates a variable?",o:["3 = lives","lives = 3","lives == 3","int lives"],a:1,n:"The name goes on the left and the value on the right of the = sign."},
 {s:0,q:"What does this code print?",code:"print(type(3.5))",o:["<class 'int'>","<class 'str'>","<class 'float'>","<class 'bool'>"],a:2,n:"3.5 has a decimal point, so it is a float."},
@@ -316,7 +320,29 @@ C.splice(3,0,{id:"appinventor_adv",name:"MIT App Inventor: Advanced",desc:"Advan
 {s:3,q:"A friend changes a value in the shared Firebase database. What happens on your phone?",blocks:"E|when FirebaseDB1.DataChanged tag value\n  K|call TextToSpeech1.Speak message [V:get value]",o:["Your phone speaks the new value","Your phone saves the value in TinyDB","Label1 changes color","Nothing happens"],a:0,n:"DataChanged runs when the data changes, and Speak says the new value aloud."},
 {s:3,q:"You want an app that listens to a voice and then says it back. Which two components do you need?",o:["SpeechRecognizer and TextToSpeech","TinyDB and FirebaseDB","Label and Button only","Notifier and Image"],a:0,n:"SpeechRecognizer hears the voice and TextToSpeech speaks it back."}
 ]});
-const ICONS={scratch34:["🐱","#ea580c"],scratch45:["🚀","#b45309"],appinventor:["📱","#15803d"],appinventor_adv:["☁️","#0e7490"],minecraft:["⛏️","#7c3aed"],roblox:["🎮","#dc2626"],python:["🐍","#2563eb"]};
+
+/* Python Turtle: separate course, 15 items (includes "missing code" questions) */
+C.push({id:"turtle",name:"Python Turtle",desc:"Moving, turning, loops, shapes, colors, and finding the missing code.",secs:["Moving and Turning","Loops and Shapes","Colors, Pen and Fixing Code"],q:[
+{s:0,q:"Which line brings the turtle module into your program?",o:["import turtle","include turtle","load turtle","using turtle"],a:0,n:"import turtle loads the turtle module. After that you create a turtle with turtle.Turtle()."},
+{s:0,q:"What is the missing code to make the turtle move forward 150 steps?",code:"import turtle\nt = turtle.Turtle()\n\n_____\nt.right(90)\nt.forward(50)",o:["t.forward(150)","t.forward = 150","t.move(150)","t.forward 150"],a:0,n:"t.forward(150) moves the turtle 150 steps in the direction it is facing."},
+{s:0,q:"The turtle starts facing right. Which way does it face after this code?",code:"import turtle\nt = turtle.Turtle()\n\nt.left(90)",o:["Up","Down","Right","Left"],a:0,n:"t.left(90) turns the turtle a quarter turn counterclockwise, from facing right to facing up."},
+{s:0,q:"The turtle should first move 80 steps without drawing anything, and then draw a line 80 steps long. What is the missing code?",code:"t.penup()\nt.forward(80)\n_____\nt.forward(80)",o:["t.pendown()","t.penup()","t.pencolor()","t.clear()"],a:0,n:"t.penup() lifts the pen, so the first t.forward(80) only moves. t.pendown() puts the pen back down, so the next t.forward(80) draws the line."},
+{s:0,q:"What is the missing code to create a turtle named t?",code:"import turtle\n\n_____\nt.forward(100)",o:["t = turtle.Turtle()","t = turtle()","t = Turtle.turtle()","turtle = t"],a:0,n:"turtle.Turtle() makes a new turtle, and t = stores it so you can write t.forward(100), t.left(90), and more."},
+
+{s:1,q:"What is the missing number so the turtle draws a triangle?",code:"for i in range(__):\n    t.forward(100)\n    t.left(120)",o:["2","3","4","6"],a:1,n:"A triangle has 3 sides, so the loop repeats 3 times."},
+{s:1,q:"What is the missing angle so the turtle draws a square?",code:"for i in range(4):\n    t.forward(100)\n    t.left(__)",o:["45","60","90","180"],a:2,n:"A square has four square corners. Each turn is 90 degrees."},
+{s:1,q:"What is the missing angle so the turtle draws a hexagon (6 sides)?",code:"for i in range(6):\n    t.forward(60)\n    t.right(__)",o:["30","60","90","120"],a:1,n:"The turns must add up to 360 degrees. 360 divided by 6 is 60."},
+{s:1,q:"The turtle should repeat these steps 4 times to draw a square. What is the missing line?",code:"_____\n    t.forward(80)\n    t.right(90)",o:["for i in range(4):","for i in 4:","repeat 4:","loop(4):"],a:0,n:"A for loop with range(4) repeats the indented lines 4 times, once for each side of the square."},
+{s:1,q:"What shape does this code draw?",code:"for i in range(8):\n    t.forward(50)\n    t.left(45)",o:["Square","Hexagon","Octagon","Circle"],a:2,n:"The loop repeats 8 times with a 45 degree turn. 8 times 45 is 360, so it draws an 8-sided octagon."},
+
+{s:2,q:"What is the missing code so the square is filled with yellow?",code:"t.fillcolor(\"yellow\")\n_____\nfor i in range(4):\n    t.forward(100)\n    t.left(90)\nt.end_fill()",o:["t.begin_fill()","t.start_fill()","t.fill(yellow)","t.pendown()"],a:0,n:"t.begin_fill() starts the fill. t.end_fill() finishes it and colors the shape."},
+{s:2,q:"This code gives an error. What is wrong?",code:"for i in range(4)\n    t.forward(100)\n    t.left(90)",o:["The for line is missing a colon at the end","forward is spelled wrong","t.left(90) should be t.left(360)","range(4) is not allowed"],a:0,n:"Every for line must end with a colon (:)."},
+{s:2,q:"The turtle draws only one line instead of a square. What is wrong?",code:"for i in range(4):\nt.forward(100)\nt.left(90)",o:["The lines inside the loop are not indented","range(4) is wrong","left is not a command","The turtle needs a new shape"],a:0,n:"Python needs the lines inside a loop to be indented. Without indentation the loop body is missing and Python shows an error."},
+{s:2,q:"What is the missing code to make the line thicker?",code:"t._____(10)\nt.forward(100)",o:["pensize","pencolor","penup","shape"],a:0,n:"t.pensize(10) sets the pen width to 10, so the line is thicker."},
+{s:2,q:"What does the turtle draw?",code:"t.penup()\nt.goto(-100, 0)\nt.pendown()\nt.forward(200)",o:["A horizontal line 200 steps long","A vertical line","A square","Nothing, because the pen is up"],a:0,n:"The turtle jumps to x = -100 with the pen up, then puts the pen down and draws 200 steps to the right."}
+]});
+
+const ICONS={scratch34:["🐱","#ea580c"],scratch45:["🚀","#b45309"],appinventor:["📱","#15803d"],appinventor_adv:["☁️","#0e7490"],minecraft:["⛏️","#7c3aed"],roblox:["🎮","#dc2626"],python:["🐍","#2563eb"],turtle:["🐢","#0d9488"]};
 C.forEach(c=>{const v=ICONS[c.id]||["📘","#475569"];c.ic=v[0];c.col=v[1];});
 C.forEach(c=>c.q.sort((a,b)=>a.s-b.s));
 const GR=[[90,"A","Excellent"],[80,"B","Very Good"],[70,"C","Satisfactory (Passed)"],[60,"D","Fair"],[0,"F","Needs Improvement"]];
@@ -368,11 +394,12 @@ $('submit').onclick=()=>{
   document.querySelectorAll('#scale tbody tr').forEach(tr=>{tr.className=tr.dataset.g===g[1]?'hl':'';});
   summary=cur.name+' Assessment: '+name+' scored '+score+'/'+n+' ('+pct+'%), Grade '+g[1]+' ('+g[2]+'). '+cur.secs.map((s,k)=>s+' '+per[k]+'/'+tot[k]).join(', ')+'.';
   const r=$('result');r.hidden=false;
-  r.innerHTML='<div class="qn">Results for '+esc(name)+' · '+esc(cur.name)+'</div><div class="big">'+score+' / '+n+'</div><div>'+pct+'%</div><div class="grade" style="color:var(--'+(pass?'ok':'bad')+')">Grade '+g[1]+': '+g[2]+'</div><div class="secs">'+cur.secs.map((s,k)=>'<div>'+esc(s)+'<b>'+per[k]+'/'+tot[k]+'</b></div>').join('')+'</div><div class="actions" style="justify-content:center"><button type="button" id="retake">Retake assessment</button><button type="button" class="alt" id="other">Choose another course</button><button type="button" class="alt" id="copy">Copy result</button><button type="button" class="alt" id="print">Print or save as PDF</button></div><div class="progress" id="copied"></div>';
+  r.innerHTML='<div class="qn">Results for '+esc(name)+' · '+esc(cur.name)+'</div><div class="big">'+score+' / '+n+'</div><div>'+pct+'%</div><div class="grade" style="color:var(--'+(pass?'ok':'bad')+')">Grade '+g[1]+': '+g[2]+'</div><div class="secs">'+cur.secs.map((s,k)=>'<div>'+esc(s)+'<b>'+per[k]+'/'+tot[k]+'</b></div>').join('')+'</div><div class="actions" style="justify-content:center"><button type="button" id="retake">Retake assessment</button><button type="button" id="mail">Email result to teacher</button><button type="button" class="alt" id="other">Choose another course</button><button type="button" class="alt" id="copy">Copy result</button><button type="button" class="alt" id="print">Print or save as PDF</button></div><div class="progress" id="copied"></div>';
   $('actions').style.display='none';
   $('retake').onclick=()=>start(cur.id);
   $('other').onclick=()=>$('toHome').onclick();
   $('print').onclick=()=>window.print();
+  $('mail').onclick=()=>{const to=$('pemail').value.trim().replace(/\s/g,'');const subj=cur.name+' Assessment: '+name+' scored '+score+'/'+n;const body='Hello Teacher Eloisa,\n\n'+name+' finished the '+cur.name+' assessment.\n\nScore: '+score+' out of '+n+' ('+pct+'%)\nGrade: '+g[1]+' ('+g[2]+')\n\nResults by part:\n'+cur.secs.map((s,k)=>'- '+s+': '+per[k]+'/'+tot[k]).join('\n');window.location.href='mailto:'+TEACHER+'?'+(to?'cc='+encodeURIComponent(to).replace(/%40/g,'@')+'&':'')+'subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);};
   $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary);$('copied').textContent='Result copied. Paste it into a message to your teacher.';}catch(e){$('copied').textContent=summary;}};
   r.scrollIntoView({behavior:'smooth',block:'start'});
 };

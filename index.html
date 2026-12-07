@@ -151,6 +151,10 @@ const blk=src=>'<div class="blks">'+src.split('\n').map(l=>{const lead=l.match(/
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const $=id=>document.getElementById(id);
 const TEACHER='eloisa.melchor@icodejr.com';
+/* AUTO-SEND (optional): paste your Formspree (or similar) form URL between the quotes,
+   for example 'https://formspree.io/f/abcdwxyz'. Leave it empty to turn auto-send off.
+   Works only when this page is hosted on your own site or opened as a file. */
+const WEBHOOK='https://formspree.io/f/mgayvwlj';
 const PYQ=[
 {s:0,q:"Which line correctly creates a variable?",o:["3 = lives","lives = 3","lives == 3","int lives"],a:1,n:"The name goes on the left and the value on the right of the = sign."},
 {s:0,q:"What does this code print?",code:"print(type(3.5))",o:["<class 'int'>","<class 'str'>","<class 'float'>","<class 'bool'>"],a:2,n:"3.5 has a decimal point, so it is a float."},
@@ -321,8 +325,8 @@ C.splice(3,0,{id:"appinventor_adv",name:"MIT App Inventor: Advanced",desc:"Advan
 {s:3,q:"You want an app that listens to a voice and then says it back. Which two components do you need?",o:["SpeechRecognizer and TextToSpeech","TinyDB and FirebaseDB","Label and Button only","Notifier and Image"],a:0,n:"SpeechRecognizer hears the voice and TextToSpeech speaks it back."}
 ]});
 
-/* Python Turtle: separate course, 15 items (includes "missing code" questions) */
-C.push({id:"turtle",name:"Python Turtle",desc:"Moving, turning, loops, shapes, colors, and finding the missing code.",secs:["Moving and Turning","Loops and Shapes","Colors, Pen and Fixing Code"],q:[
+/* Python Turtle: separate course, 20 items (includes "missing code" questions and functions) */
+C.push({id:"turtle",name:"Python Turtle",desc:"Moving, turning, loops, shapes, colors, functions, and finding the missing code.",secs:["Moving and Turning","Loops and Shapes","Colors, Pen and Fixing Code","Functions, Parameters and Arguments"],q:[
 {s:0,q:"Which line brings the turtle module into your program?",o:["import turtle","include turtle","load turtle","using turtle"],a:0,n:"import turtle loads the turtle module. After that you create a turtle with turtle.Turtle()."},
 {s:0,q:"What is the missing code to make the turtle move forward 150 steps?",code:"import turtle\nt = turtle.Turtle()\n\n_____\nt.right(90)\nt.forward(50)",o:["t.forward(150)","t.forward = 150","t.move(150)","t.forward 150"],a:0,n:"t.forward(150) moves the turtle 150 steps in the direction it is facing."},
 {s:0,q:"The turtle starts facing right. Which way does it face after this code?",code:"import turtle\nt = turtle.Turtle()\n\nt.left(90)",o:["Up","Down","Right","Left"],a:0,n:"t.left(90) turns the turtle a quarter turn counterclockwise, from facing right to facing up."},
@@ -339,7 +343,13 @@ C.push({id:"turtle",name:"Python Turtle",desc:"Moving, turning, loops, shapes, c
 {s:2,q:"This code gives an error. What is wrong?",code:"for i in range(4)\n    t.forward(100)\n    t.left(90)",o:["The for line is missing a colon at the end","forward is spelled wrong","t.left(90) should be t.left(360)","range(4) is not allowed"],a:0,n:"Every for line must end with a colon (:)."},
 {s:2,q:"The turtle draws only one line instead of a square. What is wrong?",code:"for i in range(4):\nt.forward(100)\nt.left(90)",o:["The lines inside the loop are not indented","range(4) is wrong","left is not a command","The turtle needs a new shape"],a:0,n:"Python needs the lines inside a loop to be indented. Without indentation the loop body is missing and Python shows an error."},
 {s:2,q:"What is the missing code to make the line thicker?",code:"t._____(10)\nt.forward(100)",o:["pensize","pencolor","penup","shape"],a:0,n:"t.pensize(10) sets the pen width to 10, so the line is thicker."},
-{s:2,q:"What does the turtle draw?",code:"t.penup()\nt.goto(-100, 0)\nt.pendown()\nt.forward(200)",o:["A horizontal line 200 steps long","A vertical line","A square","Nothing, because the pen is up"],a:0,n:"The turtle jumps to x = -100 with the pen up, then puts the pen down and draws 200 steps to the right."}
+{s:2,q:"What does the turtle draw?",code:"t.penup()\nt.goto(-100, 0)\nt.pendown()\nt.forward(200)",o:["A horizontal line 200 steps long","A vertical line","A square","Nothing, because the pen is up"],a:0,n:"The turtle jumps to x = -100 with the pen up, then puts the pen down and draws 200 steps to the right."},
+
+{s:3,q:"What is the missing word to create a function named draw_square?",code:"_____ draw_square():\n    for i in range(4):\n        t.forward(100)\n        t.left(90)",o:["def","function","func","define"],a:0,n:"Python uses the keyword def to define a function."},
+{s:3,q:"In this code, what is size?",code:"def draw_square(size):\n    for i in range(4):\n        t.forward(size)\n        t.left(90)\n\ndraw_square(50)",o:["A parameter","An argument","A loop","A turtle"],a:0,n:"A parameter is the variable name inside the parentheses when you define the function."},
+{s:3,q:"In this code, what is 50?",code:"def draw_square(size):\n    for i in range(4):\n        t.forward(size)\n        t.left(90)\n\ndraw_square(50)",o:["An argument","A parameter","The function name","A color"],a:0,n:"An argument is the actual value you give the function when you call it."},
+{s:3,q:"What is the missing code to call the function so it draws a square with sides of 120?",code:"def draw_square(size):\n    for i in range(4):\n        t.forward(size)\n        t.left(90)\n\n_____",o:["draw_square(120)","def draw_square(120)","draw_square","size(120)"],a:0,n:"Write the function name followed by the argument in parentheses. The name alone does not run it."},
+{s:3,q:"What does this code draw?",code:"def draw_polygon(sides, length):\n    for i in range(sides):\n        t.forward(length)\n        t.left(360 / sides)\n\ndraw_polygon(5, 80)",o:["A pentagon with sides 80 steps long","A shape with 80 sides, each 5 steps long","A square with sides 80 steps long","A hexagon with sides 5 steps long"],a:0,n:"The first argument (5) goes to sides and the second (80) goes to length, in order."}
 ]});
 
 const ICONS={scratch34:["🐱","#ea580c"],scratch45:["🚀","#b45309"],appinventor:["📱","#15803d"],appinventor_adv:["☁️","#0e7490"],minecraft:["⛏️","#7c3aed"],roblox:["🎮","#dc2626"],python:["🐍","#2563eb"],turtle:["🐢","#0d9488"]};
@@ -393,6 +403,7 @@ $('submit').onclick=()=>{
   const pct=Math.round(score/n*100),g=GR.find(x=>pct>=x[0]),pass=pct>=70,name=$('sname').value.trim();
   document.querySelectorAll('#scale tbody tr').forEach(tr=>{tr.className=tr.dataset.g===g[1]?'hl':'';});
   summary=cur.name+' Assessment: '+name+' scored '+score+'/'+n+' ('+pct+'%), Grade '+g[1]+' ('+g[2]+'). '+cur.secs.map((s,k)=>s+' '+per[k]+'/'+tot[k]).join(', ')+'.';
+  if(WEBHOOK){try{fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({student:name,parent_email:$('pemail').value.trim(),course:cur.name,score:score+'/'+n,percent:pct+'%',grade:g[1]+' ('+g[2]+')',details:summary})}).catch(()=>{});}catch(e){}}
   const r=$('result');r.hidden=false;
   r.innerHTML='<div class="qn">Results for '+esc(name)+' · '+esc(cur.name)+'</div><div class="big">'+score+' / '+n+'</div><div>'+pct+'%</div><div class="grade" style="color:var(--'+(pass?'ok':'bad')+')">Grade '+g[1]+': '+g[2]+'</div><div class="secs">'+cur.secs.map((s,k)=>'<div>'+esc(s)+'<b>'+per[k]+'/'+tot[k]+'</b></div>').join('')+'</div><div class="actions" style="justify-content:center"><button type="button" id="retake">Retake assessment</button><button type="button" id="mail">Email result to teacher</button><button type="button" class="alt" id="other">Choose another course</button><button type="button" class="alt" id="copy">Copy result</button><button type="button" class="alt" id="print">Print or save as PDF</button></div><div class="progress" id="copied"></div>';
   $('actions').style.display='none';
